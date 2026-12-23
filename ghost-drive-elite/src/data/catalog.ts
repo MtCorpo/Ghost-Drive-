@@ -10,12 +10,12 @@ import {
 } from '../types';
 
 export const IMAGE_PATHS: Partial<Record<ImageKey, string>> = {
-  hero: '/src/assets/images/hero_ghost_drive_sedan_1796565211221.jpg',
-  aviation: '/src/assets/images/aviation_private_jet_1796565212827.jpg',
-  yacht: '/src/assets/images/yacht_superyacht_dusk_1796565212852.jpg',
-  penthouse: '/src/assets/images/penthouse_suite_view_1796565214398.jpg',
-  watchPerfume: '/src/assets/images/marketplace_watch_perfume_1796565215545.jpg',
-  evLeasing: '/src/assets/images/ev_flagship_leasing_1796565216184.jpg',
+  hero: '/src./assets/images/hero_ghost_drive_sedan_1796565211221.jpg',
+  aviation: '/src./assets/images/aviation_private_jet_1796565212827.jpg',
+  yacht: '/src./assets/images/yacht_superyacht_dusk_1796565212852.jpg',
+  penthouse: '/src./assets/images/penthouse_suite_view_1796565214398.jpg',
+  watchPerfume: '/src./assets/images/marketplace_watch_perfume_1796565215545.jpg',
+  evLeasing: '/src./assets/images/ev_flagship_leasing_1796565216184.jpg',
 };
 
 export interface ChauffeurVehicleClass {

@@ -143,7 +143,7 @@ export function LoginPage({
     <div className="min-h-screen w-full bg-[#0A0B0D] text-[#F4F1EA] relative flex items-center justify-center sm:py-6 overflow-x-hidden">
       {/* Subtle atmospheric backdrop for wide desktop viewports */}
       <img
-        src="/assets/aistudio/1797870504795_8a0b7a3a.jpg"
+        src="./assets/aistudio/1797870504795_8a0b7a3a.jpg"
         alt=""
         aria-hidden="true"
         referrerPolicy="no-referrer"
@@ -159,7 +159,7 @@ export function LoginPage({
         {/* Top Hero Image Slice (0% to ~42.2% of source JPEG: night street, S-Class, GD emblem, GHOST DRIVE wordmark) */}
         <div className="relative w-full aspect-[2968/2010] overflow-hidden bg-[#0A0B0D] shrink-0">
           <img
-            src="/assets/aistudio/1797870504795_8a0b7a3a.jpg"
+            src="./assets/aistudio/1797870504795_8a0b7a3a.jpg"
             alt="Ghost Drive — Ekskluzywny przewóz osób"
             referrerPolicy="no-referrer"
             className="w-full h-auto block object-cover object-top select-none"
