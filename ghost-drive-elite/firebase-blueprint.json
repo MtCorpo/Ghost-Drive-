@@ -1,0 +1,411 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private user account profile containing role and verified owner flags for Ghost Drive.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "companyName": { "type": "string", "maxLength": 160 },
+        "nip": { "type": "string", "maxLength": 16, "pattern": "^[0-9]{0,10}$" },
+        "role": { "type": "string", "enum": ["client", "partner", "admin"] },
+        "verifiedOwner": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "role", "verifiedOwner", "createdAt", "updatedAt"]
+    },
+    "AdminGrant": {
+      "title": "AdminGrant",
+      "description": "Explicit RBAC document granting administrator privileges.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 160 },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedBy", "createdAt"]
+    },
+    "VipRide": {
+      "title": "VipRide",
+      "description": "Discreet business and VIP chauffeur transfer reservation with optional onboard accessories.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "pickup": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "dropoff": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "waypoints": { "type": "array", "description": "Up to 6 intermediate stops." },
+        "scheduledAt": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "vehicleClass": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "discretionLevel": { "type": "string", "enum": ["standard", "ghost_nda", "armored_escort"] },
+        "accessories": { "type": "array", "description": "Up to 10 selected onboard accessory codes." },
+        "estimatedPricePln": { "type": "number" },
+        "platformCommissionPln": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "en_route", "completed", "cancelled"] },
+        "notes": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "pickup",
+        "dropoff",
+        "waypoints",
+        "scheduledAt",
+        "vehicleClass",
+        "discretionLevel",
+        "accessories",
+        "estimatedPricePln",
+        "platformCommissionPln",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DoorToDoorJourney": {
+      "title": "DoorToDoorJourney",
+      "description": "Multi-segment global itinerary combining ground, private jet, helicopter, and yacht legs.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "departureDate": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "passengers": { "type": "number" },
+        "totalDurationMinutes": { "type": "number" },
+        "estimatedTotalEur": { "type": "number" },
+        "status": { "type": "string", "enum": ["draft", "confirmed", "in_progress", "completed", "cancelled"] },
+        "segments": { "type": "array", "description": "Bounded list of up to 12 itinerary segment maps." },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "departureDate",
+        "passengers",
+        "totalDurationMinutes",
+        "estimatedTotalEur",
+        "status",
+        "segments",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StayReservation": {
+      "title": "StayReservation",
+      "description": "Luxury 5-star hotel, penthouse, or residence reservation via global partner API connector.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "propertyId": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "propertyName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "city": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "category": { "type": "string", "enum": ["hotel_5", "penthouse", "residence"] },
+        "apiConnector": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "checkIn": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "checkOut": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "guests": { "type": "number" },
+        "totalEur": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "checked_in", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "propertyId",
+        "propertyName",
+        "city",
+        "category",
+        "apiConnector",
+        "checkIn",
+        "checkOut",
+        "guests",
+        "totalEur",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "FleetUnit": {
+      "title": "FleetUnit",
+      "description": "Own or partner luxury vehicle, chauffeur driver, private jet, helicopter, or yacht registered in the fleet network.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "unitType": { "type": "string", "enum": ["chauffeur_partner", "ground_ev", "private_jet", "helicopter", "yacht"] },
+        "baseCity": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "registrationCode": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "capacity": { "type": "number" },
+        "rateEur": { "type": "number" },
+        "rateUnit": { "type": "string", "enum": ["hour", "day", "leg"] },
+        "ownership": { "type": "string", "enum": ["own", "partner_api"] },
+        "apiProvider": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "moderationStatus": { "type": "string", "enum": ["pending", "active", "paused", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "unitType",
+        "baseCity",
+        "registrationCode",
+        "capacity",
+        "rateEur",
+        "rateUnit",
+        "ownership",
+        "apiProvider",
+        "moderationStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketplaceAsset": {
+      "title": "MarketplaceAsset",
+      "description": "Luxury boutique item or ultra-luxury asset board listing submitted by verified owners or admins.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerDisplayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "boardType": { "type": "string", "enum": ["boutique", "asset_board"] },
+        "category": {
+          "type": "string",
+          "enum": ["perfume", "jewelry", "watch", "real_estate", "penthouse", "vehicle", "vintage_car", "helicopter", "yacht"]
+        },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "subtitle": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1200 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "year": { "type": "number" },
+        "serialOrRef": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "priceEur": { "type": "number" },
+        "imageKey": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "sourceExchange": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "moderationStatus": { "type": "string", "enum": ["pending", "approved", "rejected", "sold"] },
+        "authenticityStatus": { "type": "string", "enum": ["unverified", "pending_review", "verified", "rejected"] },
+        "latestProofHash": { "type": "string", "maxLength": 64, "pattern": "^([a-f0-9]{64})?$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "ownerDisplayName",
+        "boardType",
+        "category",
+        "title",
+        "subtitle",
+        "description",
+        "location",
+        "year",
+        "serialOrRef",
+        "priceEur",
+        "imageKey",
+        "sourceExchange",
+        "moderationStatus",
+        "authenticityStatus",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AssetAuthenticityProof": {
+      "title": "AssetAuthenticityProof",
+      "description": "Immutable cryptographic proof-of-authenticity dossier (SHA-256 fingerprint + issuer metadata) linked to a MarketplaceAsset.",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assetTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "assetCategory": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerDisplayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "proofType": {
+          "type": "string",
+          "enum": ["manufacturer_cert", "archive_extract", "vin_title", "appraiser_valuation", "land_registry", "aviation_marine_registry"]
+        },
+        "serialNumber": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "issuingAuthority": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "issueDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "fileName": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "mimeType": { "type": "string", "minLength": 3, "maxLength": 80 },
+        "fileSizeBytes": { "type": "number" },
+        "sha256Hash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "vaultUri": { "type": "string", "maxLength": 300 },
+        "verificationStatus": { "type": "string", "enum": ["pending_review", "verified", "rejected"] },
+        "reviewerNote": { "type": "string", "maxLength": 500 },
+        "verifiedBy": { "type": "string", "maxLength": 128 },
+        "receiptCode": { "type": "string", "minLength": 6, "maxLength": 40, "pattern": "^[A-Z0-9\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "assetId",
+        "assetTitle",
+        "assetCategory",
+        "ownerId",
+        "ownerDisplayName",
+        "proofType",
+        "serialNumber",
+        "issuingAuthority",
+        "issueDate",
+        "fileName",
+        "mimeType",
+        "fileSizeBytes",
+        "sha256Hash",
+        "verificationStatus",
+        "receiptCode",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "VerificationAuditLog": {
+      "title": "VerificationAuditLog",
+      "description": "Append-only immutable audit trail recording authenticity proof submissions, hash checks, approvals, and rejections.",
+      "type": "object",
+      "properties": {
+        "proofId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "assetId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "actorName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "action": { "type": "string", "enum": ["proof_submitted", "hash_verified_ok", "hash_mismatch", "approved", "rejected"] },
+        "sha256Hash": { "type": "string", "minLength": 64, "maxLength": 64, "pattern": "^[a-f0-9]{64}$" },
+        "note": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["proofId", "assetId", "actorId", "actorName", "action", "sha256Hash", "note", "createdAt"]
+    },
+    "EvLeasingApplication": {
+      "title": "EvLeasingApplication",
+      "description": "Direct client-to-lessor luxury EV leasing application with NIP verification and explicit balance-sheet isolation.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "vehicleName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "vehiclePricePln": { "type": "number" },
+        "lessorPartner": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "nip": { "type": "string", "minLength": 10, "maxLength": 10, "pattern": "^[0-9]{10}$" },
+        "krsOrCeidg": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "licenseNumber": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "docSha256Hash": { "type": "string", "maxLength": 64, "pattern": "^([a-f0-9]{64})?$" },
+        "termMonths": { "type": "number" },
+        "downPaymentPct": { "type": "number" },
+        "buyoutPct": { "type": "number" },
+        "annualKmLimit": { "type": "number" },
+        "monthlyRatePln": { "type": "number" },
+        "platformMarginPln": { "type": "number" },
+        "nonRecourseAccepted": { "type": "boolean" },
+        "status": { "type": "string", "enum": ["submitted", "nip_verified", "lessor_review", "approved", "contract_signed", "rejected"] },
+        "adminNote": { "type": "string", "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "vehicleName",
+        "vehiclePricePln",
+        "lessorPartner",
+        "companyName",
+        "nip",
+        "krsOrCeidg",
+        "licenseNumber",
+        "termMonths",
+        "downPaymentPct",
+        "buyoutPct",
+        "annualKmLimit",
+        "monthlyRatePln",
+        "platformMarginPln",
+        "nonRecourseAccepted",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MarketplaceOrder": {
+      "title": "MarketplaceOrder",
+      "description": "Concierge order for boutique luxury goods or VIP onboard automotive accessories.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "itemCount": { "type": "number" },
+        "itemsSummary": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "totalEur": { "type": "number" },
+        "deliveryNote": { "type": "string", "minLength": 2, "maxLength": 300 },
+        "status": { "type": "string", "enum": ["placed", "confirmed", "dispatched", "delivered", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "itemCount", "itemsSummary", "totalEur", "deliveryNote", "status", "createdAt", "updatedAt"]
+    },
+    "ApiConnector": {
+      "title": "ApiConnector",
+      "description": "External API connector metadata (endpoints and sandbox/live mode only, no secret keys stored).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "domain": { "type": "string", "enum": ["stays", "exchanges", "chauffeurs", "aviation", "yachts", "leasing"] },
+        "endpointUrl": { "type": "string", "minLength": 8, "maxLength": 240 },
+        "mode": { "type": "string", "enum": ["demo_sandbox", "live_connected", "disabled"] },
+        "statusLabel": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "commissionPct": { "type": "number" },
+        "lastSyncNote": { "type": "string", "maxLength": 160 },
+        "updatedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "domain", "endpointUrl", "mode", "statusLabel", "commissionPct", "updatedBy", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile documents (PII isolated to owner and admins)."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminGrant" },
+      "description": "Explicit RBAC admin grant documents."
+    },
+    "/rides/{rideId}": {
+      "schema": { "$ref": "#/entities/VipRide" },
+      "description": "Chauffeur VIP ride reservations with optional onboard accessories."
+    },
+    "/journeys/{journeyId}": {
+      "schema": { "$ref": "#/entities/DoorToDoorJourney" },
+      "description": "Multi-segment global door-to-door itinerary timelines."
+    },
+    "/stays/{stayId}": {
+      "schema": { "$ref": "#/entities/StayReservation" },
+      "description": "Luxury 5-star hotel and penthouse reservations."
+    },
+    "/fleetUnits/{unitId}": {
+      "schema": { "$ref": "#/entities/FleetUnit" },
+      "description": "Own and partner drivers, vehicles, private jets, helicopters, and yachts."
+    },
+    "/marketplaceAssets/{assetId}": {
+      "schema": { "$ref": "#/entities/MarketplaceAsset" },
+      "description": "Luxury boutique items and ultra-luxury asset board listings."
+    },
+    "/assetProofs/{proofId}": {
+      "schema": { "$ref": "#/entities/AssetAuthenticityProof" },
+      "description": "Immutable SHA-256 cryptographic proof-of-authenticity dossiers linked to assets."
+    },
+    "/verificationLogs/{logId}": {
+      "schema": { "$ref": "#/entities/VerificationAuditLog" },
+      "description": "Append-only immutable audit logs for the authenticity verification protocol."
+    },
+    "/leasingApplications/{appId}": {
+      "schema": { "$ref": "#/entities/EvLeasingApplication" },
+      "description": "Direct client-to-lessor EV leasing applications with non-recourse acceptance."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/MarketplaceOrder" },
+      "description": "Boutique luxury goods and onboard accessory orders."
+    },
+    "/apiConnectors/{connectorId}": {
+      "schema": { "$ref": "#/entities/ApiConnector" },
+      "description": "Admin-managed partner API connector metadata (no raw credentials)."
+    }
+  }
+}

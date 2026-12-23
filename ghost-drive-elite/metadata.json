@@ -1,0 +1,6 @@
+{
+  "name": "Ghost Drive — VIP Super-App | Holding MTC",
+  "description": "Ekskluzywna platforma ultra-luxury ekosystemu Holding MTC / MicroTechCorp: przewozy VIP, podróże door-to-door, noclegi 5★, flota i lotnictwo, luksusowy Marketplace z protokołem weryfikacji autentyczności SHA-256 oraz cyfrowe centrum leasingu EV.",
+  "requestFramePermissions": ["camera", "microphone", "geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
